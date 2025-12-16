@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="MakingMoneyMatters — Stocks, Roth IRA investing, and investing basics." />
+  <title>MakingMoneyMatters</title>
+
+  <style>
+    :root{
+      --bg: #070A12;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.09);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --faint: rgba(255,255,255,.55);
+      --line: rgba(255,255,255,.10);
+      --accent: #64ffda;
+      --accent2: #7c4dff;
+      --warn: #ffcc66;
+      --danger: #ff5c7a;
+      --shadow: 0 20px 60px rgba(0,0,0,.50);
+      --radius: 18px;
+      --radius2: 26px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,77,255,.22), transparent 60%),
+                  radial-gradient(900px 500px at 90% 20%, rgba(100,255,218,.18), transparent 55%),
+                  radial-gradient(900px 700px at 40% 90%, rgba(255,92,122,.12), transparent 60%),
+                  var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    .wrap{
+      width:min(1100px, 92vw);
+      margin: 0 auto;
+      padding: 28px 0 80px;
+    }
+
+    /* Top Nav */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(7,10,18,.80), rgba(7,10,18,.30));
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner{
+      width:min(1100px, 92vw);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.30), transparent 60%),
+        linear-gradient(135deg, var(--accent2), var(--accent));
+      box-shadow: 0 10px 30px rgba(124,77,255,.25);
+      position:relative;
+    }
+    .logo::after{
+      content:"";
+      position:absolute;
+      inset: 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .brand small{
+      display:block;
+      font-weight:500;
+      color: var(--muted);
+      letter-spacing:.4px;
+      margin-top:2px;
+      font-size:12px;
+      font-family: var(--mono);
+    }
+
+    .nav{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .chip{
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      white-space:nowrap;
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.18);
+      text-decoration:none;
+    }
+
+    /* Hero */
+    .hero{
+      margin-top: 26px;
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px){
+      .hero{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-80px;
+      background:
+        radial-gradient(300px 120px at 25% 10%, rgba(100,255,218,.18), transparent 55%),
+        radial-gradient(280px 140px at 80% 20%, rgba(124,77,255,.18), transparent 60%),
+        radial-gradient(280px 160px at 50% 90%, rgba(255,92,122,.10), transparent 60%);
+      filter: blur(18px);
+      opacity: .9;
+      pointer-events:none;
+    }
+    .card > *{ position:relative; }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .dot{
+      width:8px; height:8px;
+      border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(100,255,218,.8);
+    }
+
+    h1{
+      margin: 14px 0 10px;
+      font-size: clamp(30px, 4.2vw, 48px);
+      line-height:1.04;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 16px;
+      line-height:1.6;
+      max-width: 72ch;
+    }
+
+    .cta-row{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 16px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 650;
+      letter-spacing:.2px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.22);
+      text-decoration:none;
+    }
+    .btn.primary{
+      border-color: rgba(100,255,218,.35);
+      background: linear-gradient(135deg, rgba(100,255,218,.16), rgba(124,77,255,.10));
+      box-shadow: 0 14px 40px rgba(100,255,218,.10);
+    }
+    .btn .ico{ font-family: var(--mono); opacity:.9; }
+
+    /* Side panel */
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+    }
+    .mini{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .mini h3{
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-family: var(--mono);
+      color: rgba(255,255,255,.86);
+      letter-spacing:.2px;
+    }
+    .mini p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+    .pill strong{ color: var(--text); font-weight:700; }
+
+    /* Sections */
+    section{
+      margin-top: 18px;
+      padding-top: 10px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .section-title{
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .section-title span{
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .panel{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-radius: var(--radius2);
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .panel h2{
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .panel p{
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .panel ul{
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .callout{
+      margin-top: 12px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      color: var(--muted);
+      font-size: 13px;
+      line-height:1.55;
+    }
+    .callout b{ color: var(--text); }
+    .callout .badge{
+      flex: 0 0 auto;
+      width: 26px; height: 26px;
+      border-radius: 10px;
+      display:grid;
+      place-items:center;
+      background: rgba(255,204,102,.12);
+      border: 1px solid rgba(255,204,102,.28);
+      color: var(--warn);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    /* Accordion */
+    details{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding: 12px 12px;
+      margin-top: 10px;
+    }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      user-select:none;
+      font-weight: 700;
+      color: rgba(255,255,255,.88);
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .chev{
+      font-family: var(--mono);
+      color: var(--faint);
+      font-weight: 600;
+    }
+    details[open] .chev{ transform: rotate(90deg); display:inline-block; }
+    .detail-body{
+      margin-top: 10px;
+      color: var(--muted);
+      line-height:1.65;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 26px;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 13px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .mono{ font-family: var(--mono); }
+
+    /* Smooth anchor offset for sticky nav */
+    :target{
+      scroll-margin-top: 90px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div>MakingMoneyMatters</div>
+          <small>tech-style investing basics</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="chip" href="#stocks">Stocks</a>
+        <a class="chip" href="#roth">Roth IRA</a>
+        <a class="chip" href="#investing">How to Invest</a>
+        <a class="chip" href="#resources">Resources</a>
+        <a class="chip" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="card">
+        <div class="kicker"><span class="dot"></span><span>Learn • Build • Repeat</span></div>
+        <h1>MakingMoneyMatters</h1>
+        <p class="sub">
+          Practical, beginner-friendly investing education—focused on <b>stocks</b>, <b>Roth IRAs</b>, and <b>how to invest</b>
+          with a long-term mindset. Clear steps, fewer buzzwords.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#investing"><span class="ico">↳</span> Start Here</a>
+          <a class="btn" href="#roth"><span class="ico">⌁</span> Roth IRA Guide</a>
+          <a class="btn" href="#stocks"><span class="ico">⤴</span> Stock Basics</a>
+        </div>
+
+        <div class="callout" style="margin-top:16px;">
+          <div class="badge">!</div>
+          <div>
+            <b>Disclaimer:</b> Educational content only. Not financial, tax, or legal advice.
+            Always verify details with official sources and consider a qualified professional for your situation.
+          </div>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="Quick info">
+        <div class="mini">
+          <h3>Quick Path</h3>
+          <p>
+            If you’re brand new: learn the basics → open the right accounts → automate investing →
+            diversify → stay consistent.
+          </p>
+          <div class="pill"><strong>Goal:</strong> long-term wealth</div>
+        </div>
+
+        <div class="mini">
+          <h3>What you’ll learn</h3>
+          <p>• Risk vs reward<br/>• Index funds vs single stocks<br/>• Roth IRA rules (high level)<br/>• Simple investing plan</p>
+          <div class="pill"><strong>Style:</strong> tech + clear steps</div>
+        </div>
+
+        <div class="mini">
+          <h3>Build a habit</h3>
+          <p>
+            Investing isn’t a one-time event. Automate contributions and focus on time in the market.
+          </p>
+          <div class="pill"><strong>Tip:</strong> set & forget</div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="stocks">
+      <div class="panel">
+        <div class="section-title">
+          <h2 style="margin:0;">Stocks</h2>
+          <span>what they are • how they work</span>
+        </div>
+
+        <p>
+          A <b>stock</b> represents ownership in a company. When you buy shares, you’re buying a tiny slice of that business.
+          Returns can come from <b>price growth</b> and sometimes <b>dividends</b>.
+        </p>
+
+        <div class="grid">
+          <div>
+            <h3 style="margin:0 0 8px; font-family:var(--mono);">Core Concepts</h3>
+            <ul>
+              <li><b>Risk:</b> prices move daily; long-term holding reduces “bad timing” risk.</li>
+              <li><b>Diversification:</b> spread bets across many companies (often via index funds/ETFs).</li>
+              <li><b>Fees:</b> keep costs low (expense ratios matter over decades).</li>
+              <li><b>Time horizon:</b> money you need soon shouldn’t be in volatile assets.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px; font-family:var(--mono);">Common Mistakes</h3>
+            <ul>
+              <li>Chasing hype on social media without a plan.</li>
+              <li>Putting all money into 1 stock or 1 sector.</li>
+              <li>Panic-selling during market drops.</li>
+              <li>Ignoring taxes/fees and over-trading.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details>
+          <summary>
+            Index funds vs. single stocks
+            <span class="chev">›</span>
+          </summary>
+          <div class="detail-body">
+            <p>
+              <b>Index funds/ETFs</b> hold many companies and aim to match a market index. They’re popular for long-term,
+              hands-off investing because they’re diversified and often low-cost.
+            </p>
+            <p>
+              <b>Single stocks</b> can outperform, but also carry higher company-specific risk. Many beginners start with
+              index funds, then optionally allocate a small “explore” portion to individual stocks.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="roth">
+      <div class="panel">
+        <div class="section-title">
+          <h2 style="margin:0;">How to Invest in a Roth IRA</h2>
+          <span>simple steps • beginner-friendly</span>
+        </div>
+
+        <p>
+          A <b>Roth IRA</b> is a retirement account where contributions are typically made with after-tax money,
+          and qualified withdrawals in retirement can be tax-free (rules apply).
+        </p>
+
+        <div class="grid">
+          <div>
+            <h3 style="margin:0 0 8px; font-family:var(--mono);">Step-by-step</h3>
+            <ul>
+              <li><b>Pick a provider:</b> look for low fees + strong fund options.</li>
+              <li><b>Open the account:</b> choose Roth IRA (not traditional) if that’s your plan.</li>
+              <li><b>Fund it:</b> link bank → deposit (one-time or recurring).</li>
+              <li><b>Choose investments:</b> many people start with broad index funds/ETFs.</li>
+              <li><b>Automate:</b> set monthly contributions to build consistency.</li>
+              <li><b>Review yearly:</b> rebalance if needed; avoid constant tweaking.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px; font-family:var(--mono);">Beginner Portfolio Idea</h3>
+            <ul>
+              <li><b>Option A:</b> Target-date retirement fund (one-fund solution).</li>
+              <li><b>Option B:</b> Total US stock index + Total international index.</li>
+              <li><b>Option C:</b> Add a bond fund if you want less volatility.</li>
+            </ul>
+
+            <div class="callout">
+              <div class="badge">i</div>
+              <div>
+                <b>Rule of thumb:</b> In retirement accounts, you can generally ignore “dividend hype”
+                and focus on <b>diversified, low-cost</b> holdings.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details>
+          <summary>
+            Roth IRA checklist (quick)
+            <span class="chev">›</span>
+          </summary>
+          <div class="detail-body">
+            <ul>
+              <li>Emergency fund started (even small is fine).</li>
+              <li>High-interest debt plan (credit cards especially).</li>
+              <li>Know your contribution limits and eligibility (verify with official sources).</li>
+              <li>Pick low-cost funds you’ll hold for years.</li>
+              <li>Automate contributions, then stop watching daily price moves.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="investing">
+      <div class="panel">
+        <div class="section-title">
+          <h2 style="margin:0;">How to Invest</h2>
+          <span>a simple plan you can actually follow</span>
+        </div>
+
+        <p>
+          The “secret” plan is boring: invest consistently, keep fees low, diversify, and stay the course.
+          Here’s a straightforward framework.
+        </p>
+
+        <div class="grid">
+          <div>
+            <h3 style="margin:0 0 8px; font-family:var(--mono);">The 5-step plan</h3>
+            <ul>
+              <li><b>1) Budget:</b> choose a monthly investing amount you can maintain.</li>
+              <li><b>2) Build safety:</b> start an emergency fund (avoid selling investments in a crisis).</li>
+              <li><b>3) Choose accounts:</b> employer plan (if available), Roth IRA, then taxable brokerage.</li>
+              <li><b>4) Pick investments:</b> diversified index funds/ETFs are common starting points.</li>
+              <li><b>5) Automate + ignore noise:</b> invest monthly; don’t react to headlines.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px; font-family:var(--mono);">Risk settings (choose one)</h3>
+            <ul>
+              <li><b>Conservative:</b> more bonds/cash-like options, less volatility.</li>
+              <li><b>Balanced:</b> mix of stocks + bonds.</li>
+              <li><b>Growth:</b> mostly stocks, higher volatility, long time horizon.</li>
+            </ul>
+
+            <div class="callout">
+              <div class="badge">!</div>
+              <div>
+                <b>Big caution:</b> If you’ll need the money in the next few years (house down payment,
+                tuition, etc.), consider lower-volatility options instead of stocks.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details>
+          <summary>
+            What to do when the market drops
+            <span class="chev">›</span>
+          </summary>
+          <div class="detail-body">
+            <p>
+              Drops are normal. If your plan is long-term and diversified, the typical move is to keep investing
+              (especially if you’re buying monthly). Avoid panic-selling and avoid trying to “call the bottom.”
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="panel">
+        <div class="section-title">
+          <h2 style="margin:0;">Resources</h2>
+          <span>links you can add later</span>
+        </div>
+
+        <p>
+          Replace these placeholders with your preferred sources (brokerage guides, IRS pages, investing books, etc.).
+        </p>
+
+        <div class="grid">
+          <div>
+            <h3 style="margin:0 0 8px; font-family:var(--mono);">Suggested Topics</h3>
+            <ul>
+              <li>Roth IRA contribution limits & eligibility</li>
+              <li>Index fund basics & expense ratios</li>
+              <li>Dollar-cost averaging (DCA)</li>
+              <li>Taxable brokerage account fundamentals</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px; font-family:var(--mono);">Add Your Links</h3>
+            <ul class="mono">
+              <li><a href="#" onclick="return false;">[link] Beginner investing guide</a></li>
+              <li><a href="#" onclick="return false;">[link] Roth IRA official rules</a></li>
+              <li><a href="#" onclick="return false;">[link] Market index fund explainer</a></li>
+              <li><a href="#" onclick="return false;">[link] Glossary (ETF, NAV, dividend…)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="panel">
+        <div class="section-title">
+          <h2 style="margin:0;">Contact</h2>
+          <span>add your socials/email</span>
+        </div>
+
+        <p>
+          Add your email, YouTube, TikTok, X, Instagram, or whatever you want people to use.
+          (Right now these buttons are placeholders.)
+        </p>
+
+        <div class="cta-row">
+          <a class="btn" href="#" onclick="return false;"><span class="ico">@</span> Email</a>
+          <a class="btn" href="#" onclick="return false;"><span class="ico">⌁</span> YouTube</a>
+          <a class="btn" href="#" onclick="return false;"><span class="ico">⤴</span> Social</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> <b>MakingMoneyMatters</b> • <span class="mono">single-file site</span></div>
+      <div class="mono">Built with HTML + CSS + JS</div>
+    </footer>
+  </main>
+
+  <script>
+    // Smooth scroll for in-page anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if(!id || id === '#') return;
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.pushState(null, '', id);
+      });
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Tiny "active section" hint on nav chips
+    const chips = [...document.querySelectorAll('.chip')];
+    const sections = chips
+      .map(c => document.querySelector(c.getAttribute('href')))
+      .filter(Boolean);
+
+    const setActive = (hash) => {
+      chips.forEach(c => {
+        const on = c.getAttribute('href') === hash;
+        c.style.borderColor = on ? 'rgba(100,255,218,.45)' : 'rgba(255,255,255,.10)';
+        c.style.background = on ? 'rgba(100,255,218,.08)' : 'rgba(255,255,255,.03)';
+        c.style.color = on ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.70)';
+      });
+    };
+
+    const obs = new IntersectionObserver((entries) => {
+      const visible = entries.filter(en => en.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if(visible && visible.target && visible.target.id){
+        setActive('#' + visible.target.id);
+      }
+    }, { root: null, threshold: [0.2, 0.35, 0.5, 0.65] });
+
+    sections.forEach(s => obs.observe(s));
+    setActive(location.hash || '#investing');
+  </script>
+</body>
+</html>
